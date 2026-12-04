@@ -8,6 +8,7 @@ from app.utilidades_tiempo import (
     hora_reloj_a_minutos,
     minutos_a_hora_reloj,
 )
+from app.estilos import renderizar_cabecera_pantalla
 from ejecucion import GestorEjecucion
 from nucleo import CABINAS_SEDE
 
@@ -43,10 +44,11 @@ def _selector_tiempo(
 
 
 def renderizar_pantalla_ejecucion(gestor: GestorEjecucion) -> None:
-    st.header("3. Ejecución del día en vivo")
-    st.caption(
+    renderizar_cabecera_pantalla(
+        "Módulo 03 · Control en piso",
+        "Ejecución del día en vivo",
         "Registra llegada real (aₙ), inicio real (Iₙ) y fin real. "
-        "Si el desfase dₙ = aₙ − sₙ supera la tolerancia τ, la cita se cancela automáticamente."
+        "Si el desfase dₙ = aₙ − sₙ supera la tolerancia τ, la cita se cancela automáticamente.",
     )
 
     c_fecha, c_reloj, c_modo = st.columns([1.2, 1.4, 1.4])

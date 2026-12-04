@@ -3,6 +3,7 @@
 import json
 import streamlit as st
 
+from app.estilos import renderizar_cabecera_pantalla
 from app.servicios_simulacion import ServicioSimulacion
 from app.utilidades_tiempo import minutos_a_hora_reloj
 from nucleo import IntervaloBuffer
@@ -45,11 +46,11 @@ def _construir_datos_replicas_z(resultados_por_metodo):
 
 
 def renderizar_pantalla_simulacion(servicio_sim: ServicioSimulacion) -> None:
-    st.header("5. Simulación comparativa [Resultados Simulados]")
-    st.caption(
-        "Compara el desempeño operativo de la heurística propuesta (M4) frente al esquema sin validación "
-        "(M1, estilo EstetiCloud), primer hueco validado (M2) y heurística sin margen de seguridad (M3) "
-        "sobre exactamente las mismas jornadas simuladas."
+    renderizar_cabecera_pantalla(
+        "Módulo 05 · Laboratorio estocástico [Resultados Simulados]",
+        "Simulación comparativa M1 – M4",
+        "Compara M4 (heurística completa) frente a M1 (estilo EstetiCloud), M2 (primer hueco validado) "
+        "y M3 (sin margen de seguridad k=0) sobre réplicas reproducibles.",
     )
 
     st.info(

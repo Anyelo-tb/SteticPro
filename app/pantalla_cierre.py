@@ -4,14 +4,16 @@ from datetime import date
 import streamlit as st
 
 from app.utilidades_tiempo import minutos_a_hora_reloj
+from app.estilos import renderizar_cabecera_pantalla
 from ejecucion import GestorEjecucion
 
 
 def renderizar_pantalla_cierre(gestor: GestorEjecucion) -> None:
-    st.header("4. Cierre y resultados del día")
-    st.caption(
+    renderizar_cabecera_pantalla(
+        "Módulo 04 · Evaluación real",
+        "Cierre y resultados del día",
         "Calcula la función objetivo Z = w₁·Z₁ + w₂·Z₂ + w₃·Z₃ sobre la agenda ejecutada "
-        "y guarda el cierre en el histórico junto con los parámetros vigentes del día."
+        "y guarda el cierre oficial en el histórico real.",
     )
 
     fecha_sel = st.date_input("Fecha a evaluar / cerrar", value=date.today(), key="cierre_fecha")

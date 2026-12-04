@@ -3,6 +3,7 @@
 from datetime import date
 import streamlit as st
 
+from app.estilos import renderizar_cabecera_pantalla
 from app.servicios_planeacion import ServicioPlaneacion
 from app.utilidades_tiempo import (
     formatear_intervalo,
@@ -13,7 +14,11 @@ from datos.semilla import BUFFERS_PROVISIONALES_EJEMPLO
 
 
 def renderizar_pantalla_parametros(servicio: ServicioPlaneacion) -> None:
-    st.header("6. Parámetros y procedimientos")
+    renderizar_cabecera_pantalla(
+        "Módulo 06 · Calibración de sede",
+        "Parámetros y procedimientos",
+        "Configura parámetros operativos (ρ, δ, k, τ, T, pesos w), catálogo de procedimientos (Tabla 1) y bloques buffer B.",
+    )
     st.warning(
         "Los valores iniciales marcados como **PROVISIONALES** deben calibrarse y confirmarse "
         "con el equipo de Punto Láser Center (sede Manizales) antes de operar en producción."
